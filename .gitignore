@@ -8,6 +8,12 @@ target/
 .venv/
 models/
 
+# 忽略所有名为 __pycache__ 的文件夹
+**/__pycache__/
+
+# 忽略所有的 .pyc 编译文件
+*.pyc
+
 ### IntelliJ IDEA ###
 .idea/
 .idea/modules.xml
@@ -42,3 +48,4 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
