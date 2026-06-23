@@ -5,10 +5,10 @@ import pytest
 
 from util.pdf_util import PdfReplacer
 
-
 # ==============================================================================
 # 1. 设置环境
 # ==============================================================================
+
 
 @pytest.fixture
 def set_env():
@@ -20,7 +20,9 @@ def set_env():
     doc = fitz.open()
     page = doc.new_page()
     # 在页面中写入已知文本
-    page.insert_text(fitz.Point(50, 50), "Your balance is 8313.00 dollars.", fontsize=12)
+    page.insert_text(
+        fitz.Point(50, 50), "Your balance is 8313.00 dollars.", fontsize=12
+    )
     doc.save(input_path)
     doc.close()
 
@@ -64,9 +66,7 @@ def test_pdf_text_substitution(set_env):
     input_path, output_path = set_env
 
     # 目标：将 "8313.00" 替换为 "100.00"
-    replace_dict = {
-        "8313.00": "100.00"
-    }
+    replace_dict = {"8313.00": "100.00"}
 
     replacer = PdfReplacer(replace_dict=replace_dict)
     replacer.process_file(input_path, output_path)

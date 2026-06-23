@@ -1,0 +1,36 @@
+repos:
+  # 1. 基础文件清理
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+
+  # 2. 导包排序（放最前面，先排序再格式化）
+  - repo: https://github.com/pycqa/isort
+    rev: 5.13.2
+    hooks:
+      - id: isort
+        args: [ "--profile", "black" ]
+
+  # 3. 代码自动格式化
+  - repo: https://github.com/psf/black
+    rev: 24.4.2
+    hooks:
+      - id: black
+
+  # 4. 代码规范检查（放 Black 后面，检查 Black 格式化后的代码）
+  - repo: https://github.com/pycqa/flake8
+    rev: 7.0.0
+    hooks:
+      - id: flake8
+        args: [ --max-line-length=88 ]
+
+  # 5. 安全检查
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.7.8
+    hooks:
+      - id: bandit
+        args: [ "-x", "test,tests", "--skip=B101" ] # 排除测试文件夹，避免误报

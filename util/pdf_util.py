@@ -4,7 +4,9 @@ import fitz  # PyMuPDF
 
 
 class PdfReplacer:
-    def __init__(self, replace_dict: Dict[str, str], fontsize: int = 10, color=(0, 0, 0)):
+    def __init__(
+        self, replace_dict: Dict[str, str], fontsize: int = 10, color=(0, 0, 0)
+    ):
         """
         初始化 PDF 替换器
         :param replace_dict: 替换字典，格式为 {"原文本": "新文本"}
@@ -33,7 +35,7 @@ class PdfReplacer:
                         fitz.Point(inst.x0, inst.y1 - 2),  # 写入起点基线
                         new_text,
                         fontsize=self.fontsize,
-                        color=self.color
+                        color=self.color,
                     )
 
     def process_file(self, input_pdf_path: str, output_pdf_path: str):
@@ -58,19 +60,3 @@ class PdfReplacer:
         """
         for input_path, output_path in file_tasks.items():
             self.process_file(input_path, output_path)
-
-
-if __name__ == '__main__':
-    # 替换规则
-    my_replace_rules = {"8313.00": ""}
-
-    # 文件任务映射
-    tasks = {
-        "origin/劳动合同书_已签.pdf": "replace/劳动合同书_已签.pdf",
-        "origin/劳动合同书_未签.pdf": "replace/劳动合同书_未签.pdf",
-        "origin/作废协议_未签.pdf": "replace/作废协议_未签.pdf"
-    }
-
-    # 实例化并执行批量替换
-    replacer = PDFReplacer(replace_dict=my_replace_rules)
-    replacer.batch_process(tasks)

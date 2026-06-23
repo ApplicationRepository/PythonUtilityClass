@@ -6,10 +6,10 @@ import pyzipper
 
 from util.zip_util import FolderEncryptor  # 导入封装的类
 
-
 # ==============================================================================
 # 1. 定义 Fixture（测试沙盒环境搭建与清理）
 # ==============================================================================
+
 
 @pytest.fixture
 def set_env():
@@ -19,11 +19,11 @@ def set_env():
     sub_folder = os.path.join(src_folder, "nested_dir")
     output_zip = os.path.join(base_dir, "output.zip")
     extract_dir = os.path.join(base_dir, "extracted")
-    print(f'base_dir: {base_dir}')
-    print(f'src_folder: {src_folder}')
-    print(f'sub_folder: {sub_folder}')
-    print(f'output_zip: {output_zip}')
-    print(f'extract_dir: {extract_dir}')
+    print(f"base_dir: {base_dir}")
+    print(f"src_folder: {src_folder}")
+    print(f"sub_folder: {sub_folder}")
+    print(f"output_zip: {output_zip}")
+    print(f"extract_dir: {extract_dir}")
 
     # 创建测试目录结构
     os.makedirs(sub_folder, exist_ok=True)
@@ -59,7 +59,7 @@ def test_successful_zip_and_unzip(set_env):
 
     # 2. 尝试使用 pyzipper 读取并解压它，验证密码有效性
     with pyzipper.AESZipFile(output_zip) as zf:
-        zf.setpassword(password.encode('utf-8'))
+        zf.setpassword(password.encode("utf-8"))
         zf.extractall(path=extract_dir)
 
     # 断言 2：检查解压出的文件结构和内容是否和源文件一致
@@ -86,7 +86,7 @@ def test_unzip_with_wrong_password_fails(set_env):
     # 试图用错误密码解压，断言是否触发 RuntimeError 异常
     with pytest.raises(RuntimeError):
         with pyzipper.AESZipFile(output_zip) as zf:
-            zf.setpassword(wrong_password.encode('utf-8'))
+            zf.setpassword(wrong_password.encode("utf-8"))
             # 尝试读取加密文件内容，密码错误时这里会抛出异常
             zf.read("file1.txt")
 

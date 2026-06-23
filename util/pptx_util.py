@@ -25,9 +25,16 @@ class PptxReplacer:
         for key, img_path in self.image_data.items():
             if key in shape.text_frame.text:
                 # 获取原位置坐标
-                left, top, width, height = shape.left, shape.top, shape.width, shape.height
+                left, top, width, height = (
+                    shape.left,
+                    shape.top,
+                    shape.width,
+                    shape.height,
+                )
                 # 插入图片（保持宽度，高度自适应）
-                slide.shapes.add_picture(image_file=img_path, left=left, top=top, width=width, height=height)
+                slide.shapes.add_picture(
+                    image_file=img_path, left=left, top=top, width=width, height=height
+                )
                 # 从幻灯片中移除该占位文本框
                 sp = shape._element
                 sp.getparent().remove(sp)
