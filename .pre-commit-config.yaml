@@ -20,12 +20,17 @@ repos:
     rev: 24.4.2
     hooks:
       - id: black
+        # 显式移除 --skip-string-normalization（如果之前配过的话）
+        # Black 默认就会把单引号 '' 转换为双引号 ""
+        args: [ "--line-length=88" ]
 
   # 4. 代码规范检查（放 Black 后面，检查 Black 格式化后的代码）
   - repo: https://github.com/pycqa/flake8
     rev: 7.0.0
     hooks:
       - id: flake8
+        # 核心注意：Flake8 默认可能会对某些双引号规范（如元组、三引号）报 Q000 错误
+        # 建议加上 --max-line-length=88 保持与 Black 一致
         args: [ --max-line-length=88 ]
 
   # 5. 安全检查
@@ -33,4 +38,4 @@ repos:
     rev: 1.7.8
     hooks:
       - id: bandit
-        args: [ "-x", "test,tests", "--skip=B101" ] # 排除测试文件夹，避免误报
+        args: [ "-x", "test,tests", "--skip=B101" ]
