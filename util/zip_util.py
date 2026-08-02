@@ -4,11 +4,11 @@ from typing import Union
 import pyzipper
 
 
-class FolderEncryptor:
+class FileCompression:
     def __init__(
-        self,
-        password: Union[str, bytes],
-        compression_level: int = pyzipper.ZIP_DEFLATED,
+            self,
+            password: Union[str, bytes],
+            compression_level: int = pyzipper.ZIP_DEFLATED,
     ):
         """
         初始化加密压缩器
@@ -31,10 +31,10 @@ class FolderEncryptor:
 
         # 使用 AESZipFile 创建压缩包
         with pyzipper.AESZipFile(
-            output_zip_path,
-            "w",
-            compression=self.compression_level,
-            encryption=self.encryption_type,
+                output_zip_path,
+                "w",
+                compression=self.compression_level,
+                encryption=self.encryption_type,
         ) as zipf:
 
             # 设置解压密码

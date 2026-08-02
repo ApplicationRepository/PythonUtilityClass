@@ -2,7 +2,7 @@ import pytest
 import pyzipper
 
 # 导入你封装的类
-from util.zip_util import FolderEncryptor
+from util.zip_util import FileCompression
 
 
 @pytest.fixture(autouse=True)
@@ -35,7 +35,7 @@ def test_successful_zip_and_unzip(self):
     password = "Correct_Password"
 
     # 1. 执行加密压缩 (将 Path 对象转换为标准字符串路径)
-    encryptor = FolderEncryptor(password=password)
+    encryptor = FileCompression(password=password)
     encryptor.zip_directory(str(self.src_folder), str(self.output_zip))
 
     # 断言 1：压缩包必须在磁盘上成功落地
@@ -61,7 +61,7 @@ def test_unzip_with_wrong_password_fails(self):
     wrong_password = "Wrong_Password"
 
     # 执行正常压缩
-    encryptor = FolderEncryptor(password=correct_password)
+    encryptor = FileCompression(password=correct_password)
     encryptor.zip_directory(str(self.src_folder), str(self.output_zip))
 
     # 试图用错误密码解压，断言是否准确触发密码校验失败的异常
@@ -74,7 +74,7 @@ def test_unzip_with_wrong_password_fails(self):
 
 def test_non_existent_folder_raises_error(self):
     """测试场景 C：当传入一个完全不存在的文件夹路径时，工具类应当保护并抛出 FileNotFoundError"""
-    encryptor = FolderEncryptor(password="any_password")
+    encryptor = FileCompression(password="any_password")
 
     # 断言非法的源目录引发标准异常
     with pytest.raises(FileNotFoundError):
